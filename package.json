@@ -1,0 +1,20 @@
+{
+  "name": "ai-powered-erp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-native manufacturing ERP for Indian manufacturers (web front end + shared GST rules).",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @erp/web",
+    "build": "npm run build -w @erp/web",
+    "preview": "npm run preview -w @erp/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=18.18"
+  }
+}

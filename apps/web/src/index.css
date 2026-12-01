@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────── Theme tokens (R G B). Light = Tailwind defaults. ───────────── */
+:root {
+  color-scheme: light;
+  --surface: 255 255 255;
+  --slate-50: 248 250 252;  --slate-100: 241 245 249; --slate-200: 226 232 240; --slate-300: 203 213 225; --slate-400: 148 163 184;
+  --slate-500: 100 116 139; --slate-600: 71 85 105;   --slate-700: 51 65 85;    --slate-800: 30 41 59;    --slate-900: 15 23 42;
+  --brand-50: 238 242 255;   --brand-100: 224 231 255;   --brand-200: 199 210 254;
+  --emerald-50: 236 253 245; --emerald-100: 209 250 229; --emerald-200: 167 243 208;
+  --amber-50: 255 251 235;   --amber-100: 254 243 199;   --amber-200: 253 230 138;
+  --red-50: 254 242 242;     --red-100: 254 226 226;     --red-200: 254 202 202;
+  --sky-50: 240 249 255;     --sky-100: 224 242 254;     --sky-200: 186 230 253;
+}
+
+/* Dark: neutral scale inverted (page #0b1120, cards #151f36, text up to #f1f5f9), tints become low-luminance washes. */
+.dark {
+  color-scheme: dark;
+  --surface: 21 31 54;
+  --slate-50: 11 17 32;     --slate-100: 27 37 56;    --slate-200: 41 53 74;    --slate-300: 62 76 99;    --slate-400: 106 122 146;
+  --slate-500: 148 163 184; --slate-600: 176 189 206; --slate-700: 203 213 225; --slate-800: 226 232 240; --slate-900: 241 245 249;
+  --brand-50: 30 32 72;      --brand-100: 42 45 100;     --brand-200: 67 71 150;
+  --emerald-50: 6 44 36;     --emerald-100: 8 60 47;     --emerald-200: 16 94 72;
+  --amber-50: 52 36 6;       --amber-100: 70 48 8;       --amber-200: 110 76 14;
+  --red-50: 58 16 20;        --red-100: 78 20 26;        --red-200: 122 34 40;
+  --sky-50: 8 40 60;         --sky-100: 10 54 80;        --sky-200: 18 86 124;
+}
+
+/* Dark text on dark tints is unreadable, so the darker text steps lift to light tints (WCAG AA on #151f36). */
+.dark .text-brand-700, .dark .text-brand-800, .dark .hover\:text-brand-700:hover { color: rgb(165 180 252); }
+.dark .text-emerald-600, .dark .text-emerald-700 { color: rgb(52 211 153); }
+.dark .text-emerald-800, .dark .text-emerald-900 { color: rgb(110 231 183); }
+.dark .text-amber-600, .dark .text-amber-700 { color: rgb(251 191 36); }
+.dark .text-amber-800, .dark .text-amber-900 { color: rgb(252 211 77); }
+.dark .text-red-600, .dark .text-red-700, .dark .hover\:text-red-600:hover { color: rgb(248 113 113); }
+.dark .text-red-800, .dark .text-red-900 { color: rgb(252 165 165); }
+.dark .text-sky-600 { color: rgb(56 189 248); }
+.dark .text-sky-800, .dark .text-sky-900 { color: rgb(125 211 252); }
+/* Shadows read as smudges on dark surfaces; use a crisp outline-like shadow instead. */
+.dark .shadow-sm, .dark .shadow-md, .dark .shadow-lg, .dark .shadow-xl, .dark .shadow-2xl { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.04), 0 8px 24px rgb(0 0 0 / 0.45); }
+
+/* Theme switch is instant: suppress transitions for one frame so colours don't animate in at different speeds. */
+.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-slate-50 font-sans text-[15px] text-slate-800; }
+  :focus-visible { outline: 2px solid theme('colors.brand.600'); outline-offset: 2px; }
+  .dark :focus-visible { outline-color: theme('colors.brand.400'); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
